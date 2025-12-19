@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Admin Panel</title>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+
+<style>
+body{background:#111;color:#fff;font-family:sans-serif;text-align:center}
+input,select,button{padding:10px;margin:6px;border-radius:6px}
+button{background:#ff2f6d;color:#fff;border:none}
+</style>
+</head>
+
+<body>
+<h2>🎮 ADMIN PANEL</h2>
+
+<input id="num" type="number" placeholder="Number 0-9">
+<select id="color">
+<option value="red">RED</option>
+<option value="green">GREEN</option>
+<option value="violet">VIOLET</option>
+</select><br>
+
+<input id="time" type="number" value="30"> sec<br>
+
+<button onclick="start()">START ROUND</button>
+<button onclick="result()">SET RESULT</button>
+
+<p id="st"></p>
+
+<script>
+// 🔥 SAME FIREBASE
+firebase.initializeApp({
+  apiKey: "AIzaSyDXJ0F2MptlZQGRHWw1CW_At6ssvvcBgYM",
+  authDomain: "avioatornew.firebaseapp.com",
+  databaseURL: "https://avioatornew-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "avioatornew"
+});
+const db=firebase.database();
+
+function start(){
+  let end=Date.now()+time.value*1000;
+  db.ref("currentRound").set({
+    status:"open",
+    endTime:end
+  });
+  st.innerText="⏳ Round Started";
+}
+
+function result(){
+  db.ref("currentRound").update({
+    status:"closed",
+    number:num.value,
+    color:color.value
+  });
+  st.innerText="✅ Result Set";
+}
+</script>
+</body>
+</html>
